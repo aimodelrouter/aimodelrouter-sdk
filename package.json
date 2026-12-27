@@ -1,0 +1,41 @@
+{
+  "name": "@aimodelrouter/sdk",
+  "version": "1.0.0",
+  "description": "Official lightweight JavaScript/TypeScript SDK & CLI configuration templates for AI Model Router (aimodelrouter.ai) — OpenAI Chat Completions, Native Anthropic /v1/messages with 90% Prompt Cache, and Whisper Speech-to-Text.",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "types": "./src/index.d.ts",
+  "files": [
+    "src",
+    "examples",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "ai-model-router",
+    "llm-router",
+    "model-router",
+    "claude-code",
+    "openai-compatible",
+    "anthropic-messages",
+    "prompt-caching",
+    "whisper-api"
+  ],
+  "author": "AI Model Router <dev@aimodelrouter.ai>",
+  "license": "MIT",
+  "homepage": "https://aimodelrouter.ai",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/aimodelrouter/aimodelrouter-sdk.git"
+  },
+  "bugs": {
+    "url": "https://github.com/aimodelrouter/aimodelrouter-sdk/issues",
+    "email": "support@aimodelrouter.ai"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
