@@ -2,10 +2,46 @@
 
 [![Website](https://img.shields.io/badge/Website-aimodelrouter.ai-0071e3)](https://aimodelrouter.ai)
 [![Docs](https://img.shields.io/badge/Docs-5--Min%20Quickstart-111827)](https://aimodelrouter.ai/docs)
-[![Free Trial](https://img.shields.io/badge/Free%20Sandbox-%240.15%20No%20Card-059669)](https://aimodelrouter.ai/free-models)
+[![Free Trial](https://img.shields.io/badge/Free%20Credit-%241.00%20No%20Card-059669)](https://aimodelrouter.ai/free-models)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-**AI Model Router** (`https://aimodelrouter.ai`) is a unified LLM and Whisper Speech-to-Text API gateway exposing **both** wire-compatible OpenAI Chat Completions (`https://api.aimodelrouter.ai/v1`) and **native Anthropic Messages (`https://api.aimodelrouter.ai/v1/messages`)** on one non-expiring pay-as-you-go balance.
+**AI Model Router** (`https://aimodelrouter.ai`) is a unified AI Video & Model Routing API gateway offering **13 verified production video generation models** (**ByteDance Seedance 2.6 / 2.5**, **Kuaishou Kling 4.0 Flash `$0.035/s` & 4.5 Preview**, and **Google Veo 3.1 Lite `$0.22/8s`**) at **60%–89% below prevailing cloud API rates**, alongside OpenAI-compatible and Anthropic-native wire endpoints.
+
+### Install as an AI Coding Agent Skill (`SKILL.md`)
+
+```bash
+npx skills add aimodelrouter/aimodelrouter-sdk
+```
+
+### ComfyUI Custom Nodes
+
+Using ComfyUI? Install **[ComfyUI-AIModelRouter](https://github.com/aimodelrouter/ComfyUI-AIModelRouter)** (zero extra `pip` dependencies, includes 3 drag-and-drop T2V / I2V / 2-Keyframe `.json` workflows).
+
+---
+
+## 60-Second Async Video Quickstart (`POST /v1/videos/generations`)
+
+Claim a free `amr_live_...` API key with **$1.00 welcome credit** (no card required) at **[aimodelrouter.ai/dashboard](https://aimodelrouter.ai/dashboard?utm_source=sdk)**:
+
+```javascript
+import { AIModelRouterClient } from "@aimodelrouter/sdk";
+
+const router = new AIModelRouterClient({
+  apiKey: process.env.AIMODELROUTER_API_KEY,
+});
+
+const clip = await router.waitForVideoGeneration(
+  {
+    model: "kuaishou/kling-4.0-flash", // $0.175 for 5s 720p + stereo audio (covered by $1.00 free credit)
+    prompt: "Neon Tokyo street market in light rain, sizzling wok fire and rain Foley audio",
+    seconds: 5,
+    aspect_ratio: "16:9",
+  },
+  { idempotencyKey: "demo-shot-01", pollIntervalMs: 5000 }
+);
+
+console.log("Signed 1h MP4:", clip.video_url, "Charged USD:", clip.charged_usd);
+```
 
 - **Zero SDK Lock-In**: Works directly with the official `openai` and `@anthropic-ai/sdk` packages, **Claude Code CLI**, **OpenCode**, **Kilo Code**, **Codex CLI**, **OpenClaw**, **Cursor**, **Cline**, and **LiteLLM**—or use this zero-dependency helper client to inspect `x-amr-*` micro-USD & prompt-cache receipt headers.
 - **Up to 90% Prompt-Cache Passthrough**: Sticky upstream session routing preserves `cache_control` and `cache_read_input_tokens` across multi-turn agentic coding loops (`$0.30/1M` cached reads vs `$3.00/1M` uncached on `anthropic/claude-sonnet-4.5`).

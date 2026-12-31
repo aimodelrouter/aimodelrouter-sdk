@@ -1,13 +1,14 @@
 {
   "name": "@aimodelrouter/sdk",
-  "version": "1.0.0",
-  "description": "Official lightweight JavaScript/TypeScript SDK & CLI configuration templates for AI Model Router (aimodelrouter.ai) — OpenAI Chat Completions, Native Anthropic /v1/messages with 90% Prompt Cache, and Whisper Speech-to-Text.",
+  "version": "1.1.0",
+  "description": "Official lightweight JavaScript/TypeScript SDK, Agent Skill (SKILL.md), & CLI configuration templates for AI Model Router (aimodelrouter.ai) — 13 Live Video Models (Seedance 2.6/2.5, Kling 4.0/4.5, Google Veo 3.1 Lite), OpenAI SDK & Native Anthropic /v1/messages.",
   "type": "module",
   "main": "./src/index.mjs",
   "types": "./src/index.d.ts",
   "files": [
     "src",
     "examples",
+    "SKILL.md",
     "README.md",
     "LICENSE"
   ],

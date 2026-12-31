@@ -67,7 +67,7 @@ export class AIModelRouterClient {
    */
   async chatCompletions(payload) {
     if (!this.apiKey) {
-      throw new Error("Missing AI Model Router API key (expected amr_live_...). Claim $0.15 free sandbox credit at https://aimodelrouter.ai/dashboard");
+      throw new Error("Missing AI Model Router API key (expected amr_live_...). Claim $1.00 free welcome credit at https://aimodelrouter.ai/dashboard?utm_source=sdk");
     }
     const res = await this.fetchImpl(`${this.baseUrl}/v1/chat/completions`, {
       method: "POST",
@@ -95,7 +95,7 @@ export class AIModelRouterClient {
    */
   async messages(payload) {
     if (!this.apiKey) {
-      throw new Error("Missing AI Model Router API key (expected amr_live_...). Claim $0.15 free sandbox credit at https://aimodelrouter.ai/dashboard");
+      throw new Error("Missing AI Model Router API key (expected amr_live_...). Claim $1.00 free welcome credit at https://aimodelrouter.ai/dashboard?utm_source=sdk");
     }
     const res = await this.fetchImpl(`${this.baseUrl}/v1/messages`, {
       method: "POST",
@@ -116,5 +116,102 @@ export class AIModelRouterClient {
       throw err;
     }
     return { data, receipt };
+  }
+
+  /**
+   * Submit an async AI video render job (`POST /v1/videos/generations`) across Seedance 2.6/2.5, Kling 4.0/4.5, & Google Veo 3.1 Lite.
+   * @param {Record<string, unknown>} payload
+   * @param {{ idempotencyKey?: string }} [options]
+   */
+  async createVideoGeneration(payload, options = {}) {
+    if (!this.apiKey) {
+      throw new Error("Missing AI Model Router API key (expected amr_live_...). Claim $1.00 free welcome credit at https://aimodelrouter.ai/dashboard?utm_source=sdk");
+    }
+    const headers = {
+      Authorization: `Bearer ${this.apiKey}`,
+      "Content-Type": "application/json",
+    };
+    if (options.idempotencyKey) {
+      headers["Idempotency-Key"] = String(options.idempotencyKey);
+    }
+    const res = await this.fetchImpl(`${this.baseUrl}/v1/videos/generations`, {
+      method: "POST",
+      headers,
+      body: JSON.stringify(payload),
+    });
+    const receipt = parseBillingHeaders(res.headers);
+    const data = await res.json();
+    if (!res.ok) {
+      const err = new Error(data?.error?.message || `HTTP ${res.status}`);
+      err.status = res.status;
+      err.receipt = receipt;
+      err.body = data;
+      throw err;
+    }
+    return { data, receipt };
+  }
+
+  /**
+   * Poll an async video render task (`GET /v1/videos/generations/{taskId}`).
+   * @param {string} taskId
+   */
+  async getVideoGeneration(taskId) {
+    if (!this.apiKey) {
+      throw new Error("Missing AI Model Router API key (expected amr_live_...). Claim $1.00 free welcome credit at https://aimodelrouter.ai/dashboard?utm_source=sdk");
+    }
+    const res = await this.fetchImpl(
+      `${this.baseUrl}/v1/videos/generations/${encodeURIComponent(taskId)}`,
+      {
+        method: "GET",
+        headers: {
+          Authorization: `Bearer ${this.apiKey}`,
+          Accept: "application/json",
+        },
+      }
+    );
+    const data = await res.json();
+    if (!res.ok) {
+      const err = new Error(data?.error?.message || `HTTP ${res.status}`);
+      err.status = res.status;
+      err.body = data;
+      throw err;
+    }
+    return data;
+  }
+
+  /**
+   * Submit a video generation task and poll until it reaches a terminal state (`succeeded` or `failed`).
+   * @param {Record<string, unknown>} payload
+   * @param {{ idempotencyKey?: string, pollIntervalMs?: number, timeoutMs?: number }} [options]
+   */
+  async waitForVideoGeneration(payload, options = {}) {
+    const pollIntervalMs = options.pollIntervalMs ?? 5000;
+    const timeoutMs = options.timeoutMs ?? 45 * 60 * 1000;
+    const { data: initial } = await this.createVideoGeneration(payload, {
+      idempotencyKey: options.idempotencyKey,
+    });
+    let current = initial;
+    const started = Date.now();
+    while (
+      current &&
+      (current.status === "queued" ||
+        current.status === "processing" ||
+        current.status === "submitting")
+    ) {
+      if (Date.now() - started > timeoutMs) {
+        throw new Error(`Video task ${current.task_id} timed out after ${timeoutMs}ms`);
+      }
+      await new Promise((r) => setTimeout(r, pollIntervalMs));
+      current = await this.getVideoGeneration(current.task_id);
+    }
+    if (!current || current.status !== "succeeded") {
+      const msg =
+        current?.error?.message ||
+        `Video task ${current?.task_id ?? ""} ended with status '${current?.status ?? "unknown"}' ($0.00 charged).`;
+      const err = new Error(msg);
+      err.body = current;
+      throw err;
+    }
+    return current;
   }
 }

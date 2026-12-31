@@ -33,4 +33,13 @@ export declare class AIModelRouterClient {
   listModels(): Promise<{ object: "list"; price_version: string; data: unknown[] }>;
   chatCompletions(payload: Record<string, unknown>): Promise<{ data: Record<string, unknown>; receipt: BillingReceipt }>;
   messages(payload: Record<string, unknown>): Promise<{ data: Record<string, unknown>; receipt: BillingReceipt }>;
+  createVideoGeneration(
+    payload: Record<string, unknown>,
+    options?: { idempotencyKey?: string }
+  ): Promise<{ data: Record<string, unknown>; receipt: BillingReceipt }>;
+  getVideoGeneration(taskId: string): Promise<Record<string, unknown>>;
+  waitForVideoGeneration(
+    payload: Record<string, unknown>,
+    options?: { idempotencyKey?: string; pollIntervalMs?: number; timeoutMs?: number }
+  ): Promise<Record<string, unknown>>;
 }

@@ -53,3 +53,38 @@ test("AIModelRouterClient calls /v1/chat/completions and returns receipt", async
   assert.equal(data.choices[0].message.content, "PONG");
   assert.equal(receipt.chargedUsd, 0.000012);
 });
+
+test("AIModelRouterClient.waitForVideoGeneration submits with Idempotency-Key and polls to succeeded", async () => {
+  let calls = 0;
+  const client = new AIModelRouterClient({
+    apiKey: "amr_live_unit_test_video",
+    fetch: async (url, init) => {
+      calls += 1;
+      if (calls === 1) {
+        assert.equal(url, "https://api.aimodelrouter.ai/v1/videos/generations");
+        assert.equal(init.headers["Idempotency-Key"], "idem-vid-01");
+        return new Response(
+          JSON.stringify({ task_id: "vid_amr_sdk_1", status: "queued", progress: 10 }),
+          { status: 202, headers: { "content-type": "application/json" } }
+        );
+      }
+      assert.equal(url, "https://api.aimodelrouter.ai/v1/videos/generations/vid_amr_sdk_1");
+      return new Response(
+        JSON.stringify({
+          task_id: "vid_amr_sdk_1",
+          status: "succeeded",
+          charged_usd: 0.175,
+          video_url: "https://cdn.aimodelrouter.ai/v1/videos/files/vid_amr_sdk_1.mp4",
+        }),
+        { status: 200, headers: { "content-type": "application/json" } }
+      );
+    },
+  });
+  const clip = await client.waitForVideoGeneration(
+    { model: "kuaishou/kling-4.0-flash", prompt: "Rainy neon alley", seconds: 5 },
+    { idempotencyKey: "idem-vid-01", pollIntervalMs: 5 }
+  );
+  assert.equal(clip.status, "succeeded");
+  assert.equal(clip.charged_usd, 0.175);
+  assert.equal(calls, 2);
+});
