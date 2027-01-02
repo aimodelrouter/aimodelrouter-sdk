@@ -70,11 +70,16 @@ console.log({
 ### 2. Zero-Rewrite `@fal-ai/client` Drop-In Migration (`/v1/compat/fal/*`)
 
 ```typescript
-import { fal } from "@fal-ai/client";
+import { createFalClient } from "@fal-ai/client";
 
-fal.config({
-  proxyUrl: "https://api.aimodelrouter.ai/v1/compat/fal/proxy",
+// Works in both Node.js servers and browsers (string proxyUrl is browser-only in @fal-ai/client)
+const fal = createFalClient({
   credentials: process.env.AIMODELROUTER_API_KEY,
+  requestMiddleware: async (req) => ({
+    ...req,
+    url: "https://api.aimodelrouter.ai/v1/compat/fal/proxy",
+    headers: { ...req.headers, "x-fal-target-url": req.url },
+  }),
 });
 
 const result = await fal.subscribe("fal-ai/veo3.1/lite/text-to-video", {
