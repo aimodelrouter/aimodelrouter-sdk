@@ -1,149 +1,135 @@
-# AI Model Router — Official SDK & CLI Config Templates (`@aimodelrouter/sdk`)
+# AI Model Router — Official SDK & Drop-In Media Gateway Client (`@aimodelrouter/sdk`)
 
 [![Website](https://img.shields.io/badge/Website-aimodelrouter.ai-0071e3)](https://aimodelrouter.ai)
-[![Docs](https://img.shields.io/badge/Docs-5--Min%20Quickstart-111827)](https://aimodelrouter.ai/docs)
-[![Free Trial](https://img.shields.io/badge/Free%20Credit-%241.00%20No%20Card-059669)](https://aimodelrouter.ai/free-models)
+[![Free Preview](https://img.shields.io/badge/Trial-Instant%20Free%20Studio%20Preview%20%E2%86%92%20%249%20PAYG-059669)](https://aimodelrouter.ai/free-models)
+[![Failed Render SLA](https://img.shields.io/badge/Failed%20Renders-%240.00%20Charged%20(%3C1s%20Refund)-111827)](https://aimodelrouter.ai/status)
+[![ComfyUI Registry](https://img.shields.io/badge/ComfyUI-comfyui--aimodelrouter-7c3aed)](https://registry.comfy.org/nodes/comfyui-aimodelrouter)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
 
-**AI Model Router** (`https://aimodelrouter.ai`) is a unified AI Video & Model Routing API gateway offering **13 verified production video generation models** (**ByteDance Seedance 2.6 / 2.5**, **Kuaishou Kling 4.0 Flash `$0.035/s` & 4.5 Preview**, and **Google Veo 3.1 Lite `$0.22/8s`**) at **60%–89% below prevailing cloud API rates**, alongside OpenAI-compatible and Anthropic-native wire endpoints.
+**AI Model Router** (`https://aimodelrouter.ai`) is a unified AI Video & Image Generation API gateway providing **25 verified live production SKUs** (`20` native-audio video SKUs + `5` 4K `32-bit RGBA` & multi-reference image SKUs) at **up to 63%–87% below Fal.ai public list pricing**, with one unified `amr_live_...` API key, zero-rewrite `/v1/compat/fal/*` compatibility, and `<1s` automatic `$0.00` credit release on any failed or timed-out render.
 
-### Install as an AI Coding Agent Skill (`SKILL.md`)
-
-```bash
-npx skills add aimodelrouter/aimodelrouter-sdk
-```
-
-### ComfyUI Custom Nodes
-
-Using ComfyUI? Install **[ComfyUI-AIModelRouter](https://github.com/aimodelrouter/ComfyUI-AIModelRouter)** (zero extra `pip` dependencies, includes 3 drag-and-drop T2V / I2V / 2-Keyframe `.json` workflows).
+- **Instant Free Studio Preview Render — No Card Required → `$9` Non-Expiring PAYG**: Start with an instant free Studio preview render at **[aimodelrouter.ai/dashboard](https://aimodelrouter.ai/dashboard?utm_source=sdk)** (no credit card required), then top up from **`$9` PAYG** via Card, Apple Pay, Google Pay, or `0%`-fee USDC/USDT.
+- **Raw Uncompressed C2PA & Stereo Audio Verification Samples**:
+  - `google/nano-banana-3` 4K 32-bit RGBA PNG (`caBX` C2PA intact): [`https://aimodelrouter.ai/samples/raw-nano-banana-3-4k-rgba-c2pa.png`](https://aimodelrouter.ai/samples/raw-nano-banana-3-4k-rgba-c2pa.png)
+  - `kuaishou/kling-4.0-flash` 720p Stereo Audio MP4: [`https://aimodelrouter.ai/samples/raw-kling-4-0-flash-48khz-audio-5s.mp4`](https://aimodelrouter.ai/samples/raw-kling-4-0-flash-48khz-audio-5s.mp4)
+- **Mount in Claude Code / Cursor / Cline (`$0` Keyless MCP)**:
+  ```bash
+  claude mcp add --transport http aimodelrouter https://mcp.aimodelrouter.ai/v1/mcp
+  ```
+- **Official ComfyUI Registry Node**: Install **[comfyui-aimodelrouter](https://registry.comfy.org/nodes/comfyui-aimodelrouter)** (`comfy node registry-install comfyui-aimodelrouter`) or grab 3 ready-to-run `.json` workflows from **[github.com/aimodelrouter/ComfyUI-AIModelRouter](https://github.com/aimodelrouter/ComfyUI-AIModelRouter)**.
 
 ---
 
-## 60-Second Async Video Quickstart (`POST /v1/videos/generations`)
+## Live Production Highlights (`25` Live SKUs — Full Matrix at [`/leaderboard.md`](https://aimodelrouter.ai/leaderboard.md))
 
-Claim a free `amr_live_...` API key with **$1.00 welcome credit** (no card required) at **[aimodelrouter.ai/dashboard](https://aimodelrouter.ai/dashboard?utm_source=sdk)**:
+| Model Family (`status === "live"`) | PAYG Early-Bird Rate (→ Mar 1, 2027 UTC) | Key Capabilities | Savings vs. Fal.ai / Official |
+| :--- | :--- | :--- | ---: |
+| **`kuaishou/kling-4.0-flash`** | **`$0.035 / sec`** (`$0.175 / 5s` 720p) | Native stereo audio, `T2V` & `1–2` keyframes (`5s, 10s`) | **-63%** vs Fal.ai `$0.094/s` |
+| **`kuaishou/kling-4.5-preview`** (`& -1080p`) | **`$0.039 / sec`** (480p) · **`$0.179 / sec`** (True 1080p) | `4s–45s` continuous HD + stereo audio, `6` aspect ratios incl. `21:9` | **-27% to -41%** vs Fal.ai |
+| **`bytedance/seedance-2.6`** (7 SKUs) | **`$0.059/s`** (batch) · **`$0.079/s`** (flash) · **`$0.139/s`** (cinema) · **`$5.99 / 30s 1080p`** | Lip-sync & Foley stereo audio, `5s–30s`, `720p` & `True 1080p` | **-61% to -88%** vs Fal.ai |
+| **`google/veo-3.1-lite`** (`& -1080p`) | **`$0.22 / 8s`** (720p) · **`$0.34 / 8s`** (True 1080p) | `48kHz` native audio + C2PA provenance, `0–2` keyframes `$0` extra | **-45% to -47%** vs Fal.ai |
+| **`minimax/hailuo-h3`** (`480p` / `768p` / `1080p`) | **`$0.015 / sec`** · **`$0.025 / sec`** · **`$0.039 / sec`** | `4s–15s` `32kHz` stereo audio, `1–2` keyframes `$0` extra | **-50% to -51%** |
+| **`meta/muse-video-2.0`** | **`$0.035 / sec`** (`720p`, `4s–30s`) | `48kHz` native audio, `T2V` & 1-frame `I2V` `$0` extra | **-56.3%** vs `$0.080/s` |
+| **`alibaba/happywan`** (`& -1080p`) | **`$0.075 / sec`** (720p) · **`$0.139 / sec`** (True 1080p) | `5s–30s` integer durations, `T2V` & 1-frame `I2V` `$0` extra | **-25% to -30.5%** vs official |
+| **`sand-ai/magi-2.5-1080p`** | **`$0.75` (`4–10s`) + `$0.025/s`** (`30s = $1.25`) | `True 1080p` `25fps` + stereo audio, `1–2` keyframes `$0` extra | **-46%** @ `30s` |
+| **`google/nano-banana-3`** | **`$0.019` (1K) · `$0.025` (2K) · `$0.039` (4K)** | Native 32-bit transparent `RGBA` PNG + intact `caBX` C2PA, **1–4 refs `$0` extra** | **-83% to -87%** vs Fal.ai |
+| **`openai/gpt-image-2.6`** (`& -sunburst`) | **`$0.009` (1K) · `$0.027` / `$0.039` (2K)** | `T2I` + multi-ref `I2I` + 32-bit transparent `RGBA` | **-45% to -74%** |
+| **`bytedance/seedream-5.5`** | **`$0.020` (1K) · `$0.035` (2K) · `$0.045` (3K `2880²`)** | High-resolution `T2I` & `I2I` up to `3840×2160` (`8.29 MP`) | **-36% to -43%** |
+| **`meta/muse-image-2.0`** | **`$0.0074` (1K) · `$0.0079` (2K `2752×1536`)** | Ultra-low-cost `image/webp` `T2I` & 1-ref `I2I` (`$0` surcharge) | **-21% to -26%** |
+
+---
+
+## 60-Second Quickstart
+
+### 1. Async Native-Audio Video Generation (`@aimodelrouter/sdk`)
 
 ```javascript
 import { AIModelRouterClient } from "@aimodelrouter/sdk";
 
 const router = new AIModelRouterClient({
-  apiKey: process.env.AIMODELROUTER_API_KEY,
+  apiKey: process.env.AIMODELROUTER_API_KEY, // amr_live_...
 });
 
 const clip = await router.waitForVideoGeneration(
   {
-    model: "kuaishou/kling-4.0-flash", // $0.175 for 5s 720p + stereo audio (covered by $1.00 free credit)
+    model: "kuaishou/kling-4.0-flash", // $0.175 for 5s 720p + stereo audio
     prompt: "Neon Tokyo street market in light rain, sizzling wok fire and rain Foley audio",
     seconds: 5,
     aspect_ratio: "16:9",
   },
-  { idempotencyKey: "demo-shot-01", pollIntervalMs: 5000 }
+  { idempotencyKey: "shot-01", pollIntervalMs: 5000 }
 );
 
-console.log("Signed 1h MP4:", clip.video_url, "Charged USD:", clip.charged_usd);
-```
-
-- **Zero SDK Lock-In**: Works directly with the official `openai` and `@anthropic-ai/sdk` packages, **Claude Code CLI**, **OpenCode**, **Kilo Code**, **Codex CLI**, **OpenClaw**, **Cursor**, **Cline**, and **LiteLLM**—or use this zero-dependency helper client to inspect `x-amr-*` micro-USD & prompt-cache receipt headers.
-- **Up to 90% Prompt-Cache Passthrough**: Sticky upstream session routing preserves `cache_control` and `cache_read_input_tokens` across multi-turn agentic coding loops (`$0.30/1M` cached reads vs `$3.00/1M` uncached on `anthropic/claude-sonnet-4.5`).
-- **`$0.00` Charged on Pre-Stream Upstream `5xx` Errors**: Auditable via `x-amr-charged-usd` on every response.
-- **Start Free (`$0` Card Required)**: Mint an `amr_live_...` key with **$0.15 free sandbox credit** at [aimodelrouter.ai/free-models](https://aimodelrouter.ai/free-models), then unlock all 20 frontier models from **$5** (Cards or 0%-fee USDC/USDT) on the exact same key.
-
----
-
-## Base URLs
-
-| Wire Protocol | Base URL | Primary Endpoints |
-| :--- | :--- | :--- |
-| **OpenAI Compatible** | `https://api.aimodelrouter.ai/v1` | `POST /chat/completions`, `POST /audio/transcriptions`, `GET /models` |
-| **Anthropic Native & Claude Code** | `https://api.aimodelrouter.ai` *(omit `/v1`)* | `POST /v1/messages` |
-| **Zero-Auth Docs & Pricing MCP** | `https://api.aimodelrouter.ai/mcp` | Streamable HTTP JSON-RPC 2.0 ([aimodelrouter-mcp](https://github.com/aimodelrouter/aimodelrouter-mcp)) |
-
----
-
-## 60-Second Drop-In Quickstart
-
-### 1. Claude Code CLI (Native `/v1/messages` + 90% Prompt Cache)
-
-```bash
-# Omit trailing /v1 — Claude Code appends /v1/messages automatically
-export ANTHROPIC_BASE_URL="https://api.aimodelrouter.ai"
-export ANTHROPIC_AUTH_TOKEN="amr_live_YOUR_API_KEY"
-export ANTHROPIC_MODEL="anthropic/claude-sonnet-4.5"
-export ANTHROPIC_DEFAULT_HAIKU_MODEL="anthropic/claude-haiku-4.5"
-
-claude
-```
-
-### 2. Official OpenAI Python / TypeScript SDK
-
-```python
-from openai import OpenAI
-
-client = OpenAI(
-    base_url="https://api.aimodelrouter.ai/v1",
-    api_key="amr_live_YOUR_API_KEY",
-)
-
-resp = client.chat.completions.create(
-    model="openai/gpt-oss-120b",  # Free trial model (or "anthropic/claude-sonnet-4.5" on $5+ prepaid)
-    messages=[{"role": "user", "content": "Summarize HTTP/2 multiplexing in 3 bullets."}],
-)
-print(resp.choices[0].message.content)
-```
-
-### 3. `@aimodelrouter/sdk` (With Typed Micro-USD Billing Receipts)
-
-```javascript
-import { AIModelRouterClient } from "@aimodelrouter/sdk";
-
-const router = new AIModelRouterClient({
-  apiKey: process.env.AIMODELROUTER_API_KEY,
-});
-
-const { data, receipt } = await router.messages({
-  model: "anthropic/claude-sonnet-4.5",
-  max_tokens: 1024,
-  system: [
-    {
-      type: "text",
-      text: "<SHARED_REPO_CONTEXT>",
-      cache_control: { type: "ephemeral" },
-    },
-  ],
-  messages: [{ role: "user", content: "Review retry logic." }],
-});
-
 console.log({
-  requestId: receipt.requestId,
-  cacheReadTokens: receipt.cacheReadTokens,
-  chargedUsd: receipt.chargedUsd,
-  cacheSavedUsd: receipt.cacheSavedUsd,
+  videoUrl: clip.video_url,
+  chargedUsd: clip.charged_usd,
+  elapsedSec: clip.elapsed_seconds,
 });
 ```
 
-### 4. Whisper Speech-to-Text & Video Subtitles (`$0.0024/min`)
+### 2. Zero-Rewrite `@fal-ai/client` Drop-In Migration (`/v1/compat/fal/*`)
+
+```typescript
+import { fal } from "@fal-ai/client";
+
+fal.config({
+  proxyUrl: "https://api.aimodelrouter.ai/v1/compat/fal/proxy",
+  credentials: process.env.AIMODELROUTER_API_KEY,
+});
+
+const result = await fal.subscribe("fal-ai/veo3.1/lite/text-to-video", {
+  input: {
+    prompt: "Aerial coastal cliff sunrise with ocean surf audio, crisp 720p cinema lens",
+    aspect_ratio: "16:9",
+  },
+});
+```
+
+### 3. 32-Bit Transparent `RGBA` Image Generation & Multi-Reference Editing
 
 ```bash
-curl -sS https://api.aimodelrouter.ai/v1/audio/transcriptions \
+# Generate a 2K 32-bit transparent RGBA cutout ($0.025, 83% below Fal.ai $0.150)
+curl -sS https://api.aimodelrouter.ai/v1/images/generations \
   -H "Authorization: Bearer $AIMODELROUTER_API_KEY" \
-  -F file="@./meeting.mp3" \
-  -F model="openai/whisper-large-v3-turbo" \
-  -F response_format="srt"
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "google/nano-banana-3",
+    "prompt": "Brushed titanium mechanical keyboard floating at isometric 30-degree angle, studio key light",
+    "resolution": "2K",
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+  }'
+```
+
+### 4. Pre-Flight CLI Balance & Spend-Cap Check (`GET /v1/balance`)
+
+Check `effective_spendable_usd` before launching automated multi-clip rendering scripts (`GET /v1/credits` is also supported as an alias):
+
+```bash
+curl -sS https://api.aimodelrouter.ai/v1/balance \
+  -H "Authorization: Bearer $AIMODELROUTER_API_KEY"
 ```
 
 ---
 
-## Coding Terminal Config Generator
+## Base Endpoints
 
-Need ready-to-paste config files for **OpenCode (`opencode.json`)**, **Kilo Code (`kilo.jsonc`)**, **Codex CLI (`config.toml`)**, or **OpenClaw (`openclaw.json`)**?
-- See [`examples/opencode.json`](./examples/opencode.json) or generate customized configs interactively at **[aimodelrouter.ai/free-models](https://aimodelrouter.ai/free-models)**.
+| Endpoint | URL | Purpose |
+| :--- | :--- | :--- |
+| **Video Generation (`Async 202`)** | `POST https://api.aimodelrouter.ai/v1/videos/generations` | Submit & poll (`GET /v1/videos/generations/{task_id}`) with live `estimated_p50_seconds` / `estimated_p95_seconds` / `estimated_remaining_seconds` |
+| **Image Generation & Multi-Ref Edits** | `POST https://api.aimodelrouter.ai/v1/images/generations` (`& /edits`) | Sync `200` (`1K`/`2K`) and Async `202` (`3K`/`4K`) across 5 live image models |
+| **Fal.ai Queue Compatibility** | `https://api.aimodelrouter.ai/v1/compat/fal` | Zero-rewrite drop-in for `@fal-ai/client` and `FAL_QUEUE_URL` pipelines |
+| **Pre-Flight Balance Check** | `GET https://api.aimodelrouter.ai/v1/balance` | Account & key-scoped spendable USD balance (`$0` cost, `no-store`) |
+| **Live Models Catalog** | `GET https://api.aimodelrouter.ai/v1/models?status=live` | Real-time machine-readable list of all 25 live video & image SKUs |
+| **Keyless Streamable HTTP MCP** | `https://mcp.aimodelrouter.ai/v1/mcp` | Zero-auth model catalog, workload cost calculator & snippet generator ([aimodelrouter-mcp](https://github.com/aimodelrouter/aimodelrouter-mcp)) |
 
 ---
 
 ## Links & Support
 
-- **Live Model Directory & Per-1M Rates**: [https://aimodelrouter.ai/models](https://aimodelrouter.ai/models)
-- **Token & Prompt-Cache Cost Calculator**: [https://aimodelrouter.ai/tools/llm-token-cost-calculator](https://aimodelrouter.ai/tools/llm-token-cost-calculator)
-- **Claude Pro/Max vs PAYG Breakeven Calculator**: [https://aimodelrouter.ai/tools/claude-pro-max-vs-payg-api-cost-calculator](https://aimodelrouter.ai/tools/claude-pro-max-vs-payg-api-cost-calculator)
+- **Developer Console & Instant Free Studio Preview**: [https://aimodelrouter.ai/dashboard](https://aimodelrouter.ai/dashboard)
+- **Live 30-Day Availability & `<1s` `$0.00` Refund SLA**: [https://aimodelrouter.ai/status](https://aimodelrouter.ai/status)
+- **Live Model Directory & Pricing**: [https://aimodelrouter.ai/models](https://aimodelrouter.ai/models) · [https://aimodelrouter.ai/pricing](https://aimodelrouter.ai/pricing)
+- **Free Browser-Local C2PA & MP4/FFprobe Verifiers**: [https://aimodelrouter.ai/tools](https://aimodelrouter.ai/tools)
 - **OpenAPI 3.1.0 Specification**: [https://aimodelrouter.ai/openapi.json](https://aimodelrouter.ai/openapi.json)
 - **Support**: `support@aimodelrouter.ai`
