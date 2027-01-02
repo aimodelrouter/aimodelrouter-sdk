@@ -25,7 +25,7 @@
 
 | Model Family (`status === "live"`) | PAYG Early-Bird Rate (→ Mar 1, 2027 UTC) | Key Capabilities | Savings vs. Fal.ai / Official |
 | :--- | :--- | :--- | ---: |
-| **`x-ai/grok-imagine-video-1.5`** (`& -1080p`) | **`$0.019 / sec`** (720p) · **`$0.035 / sec`** (True 1080p) | `5s–15s` native stereo audio, `T2V` & 1-frame `I2V` | **-50% to -62%** vs xAI `$0.05–$0.07/s` |
+| **`x-ai/grok-imagine-video-1.5`** (`& -1080p`) | **`$0.069 / sec`** (720p) · **`$0.109 / sec`** (True 1080p) | `5s–10s` native stereo audio + SpaceXSI C2PA, `T2V` & 1-frame `I2V` | **-51% to -56%** vs xAI `$0.14–$0.25/s` |
 | **`kuaishou/kling-4.0-flash`** | **`$0.035 / sec`** (`$0.175 / 5s` 720p) | Native stereo audio, `T2V` & `1–2` keyframes (`5s, 10s`) | **-63%** vs Fal.ai `$0.094/s` |
 | **`kuaishou/kling-4.5-preview`** (`& -1080p`) | **`$0.039 / sec`** (480p) · **`$0.179 / sec`** (True 1080p) | `4s–45s` continuous HD + stereo audio, `6` aspect ratios incl. `21:9` | **-27% to -41%** vs Fal.ai |
 | **`bytedance/seedance-2.6`** (7 SKUs) | **`$0.059/s`** (batch) · **`$0.079/s`** (flash) · **`$0.139/s`** (cinema) · **`$5.99 / 30s 1080p`** | Lip-sync & Foley stereo audio, `5s–30s`, `720p` & `True 1080p` | **-61% to -83%** vs Fal.ai |
