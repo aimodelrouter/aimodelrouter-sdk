@@ -36,6 +36,9 @@
 | **`openai/gpt-image-2.6`** (`& -sunburst`) | **`$0.009` (1K) · `$0.027` / `$0.039` (2K)** | `T2I` + multi-ref `I2I` + 32-bit transparent `RGBA` | **-45% to -74%** |
 | **`bytedance/seedream-5.5`** | **`$0.020` (1K) · `$0.035` (2K) · `$0.045` (3K `2880²`)** | High-resolution `T2I` & `I2I` up to `3840×2160` (`8.29 MP`) | **-36% to -43%** |
 | **`meta/muse-image-2.0`** | **`$0.0074` (1K) · `$0.0079` (2K `2752×1536`)** | Ultra-low-cost `image/webp` `T2I` & 1-ref `I2I` (`$0` surcharge) | **-21% to -26%** |
+| `black-forest-labs/flux-3-image` | Image (1K / 2K / 4K Lossless PNG · T2I + 1–2 Ref I2I `$0` surcharge) | **$0.019** (1K) · **$0.039** (2K) · **$0.059** (4K) | $0.048 / $0.100 / $0.607 | **Save 60%–90%** |
+| `black-forest-labs/flux-2-pro` | Image (1K / 2K JPEG · T2I + 1–2 Ref I2I `$0` surcharge) | **$0.018** (1K) · **$0.029** (2K) | $0.030 / $0.045–$0.075 | **Save 36%–72%** |
+| `black-forest-labs/flux-1.1-pro-ultra` | Image (2K `~4.2MP` JPEG · T2I) | **$0.024** (2K) | $0.060 | **Save 60%** |
 
 ---
 
@@ -125,7 +128,7 @@ curl -sS https://api.aimodelrouter.ai/v1/balance \
 | **Image Generation & Multi-Ref Edits** | `POST https://api.aimodelrouter.ai/v1/images/generations` (`& /edits`) | Sync `200` (`1K`/`2K`) and Async `202` (`3K`/`4K`) across 5 live image models |
 | **Fal.ai Queue Compatibility** | `https://api.aimodelrouter.ai/v1/compat/fal` | Zero-rewrite drop-in for `@fal-ai/client` and `FAL_QUEUE_URL` pipelines |
 | **Pre-Flight Balance Check** | `GET https://api.aimodelrouter.ai/v1/balance` | Account & key-scoped spendable USD balance (`$0` cost, `no-store`) |
-| **Live Models Catalog** | `GET https://api.aimodelrouter.ai/v1/models?status=live` | Real-time machine-readable list of all 25 live video & image SKUs |
+| **Live Models Catalog** | `GET https://api.aimodelrouter.ai/v1/models?status=live` | Real-time machine-readable list of all 28 live video & image SKUs |
 | **Keyless Streamable HTTP MCP** | `https://mcp.aimodelrouter.ai/v1/mcp` | Zero-auth model catalog, workload cost calculator & snippet generator ([aimodelrouter-mcp](https://github.com/aimodelrouter/aimodelrouter-mcp)) |
 
 ---
